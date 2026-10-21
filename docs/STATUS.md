@@ -19,7 +19,7 @@ Updated: 2026-10-21 (Asia/Kolkata). Owner repository: https://github.com/shivang
 
 ## In progress
 
-Full-page atmosphere redesign: implementation and browser QA complete; focused commit and preview deployment in progress.
+Full-page atmosphere redesign complete, browser-verified and preview deployed. GitHub CI passed.
 
 ## Completed delivery
 
@@ -78,4 +78,7 @@ Full-page atmosphere redesign: implementation and browser QA complete; focused c
 - [x] Reduced-motion support; decorative scene hidden from assistive technology, does not intercept input.
 - [x] Six tests and production build passed; desktop 1440px and mobile 390px live weather QA, zero mobile overflow, no browser errors.
 - [x] Mocked-weather browser checks: rain/night, snow/day, fog/dawn, storm/dusk, each with no overflow at 390px. Reduced motion: zero active atmospheric animations.
-- [ ] Vercel preview publishing in progress.
+- [x] Vercel preview READY: https://weatherwise-5k5megs80-shivang-madhwals-projects.vercel.app (deployment dpl_5rrB7HYtDNr8rVXB9QxVvf8wwpB6).
+- [x] Focused feature commit pushed: 6029bf9.
+- [ ] Production promotion: current production URL retains the earlier design; new design is a preview.
+- [x] GitHub CI passed: https://github.com/shivang-madhwal/weather-app/actions/runs/39590572927

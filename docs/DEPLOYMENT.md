@@ -37,3 +37,7 @@ Use Vercel's deployment history to promote a previous known-good deployment. Rev
 - Project's first deployment automatically went to production. Deployment protection is enabled; review project access settings if anonymous public access is required.
 - The CLI's automatic GitHub integration connection failed for the private repo. In Vercel's Git settings, grant the Vercel GitHub application access to `weather-app` if using native Git integration.
 - For the provided GHA deployment workflow, add all three secrets and enable the repository variable. CLI authentication on a developer's machine does not authenticate GitHub runners.
+
+## Full-page atmosphere preview (2026-10-21)
+
+Verified READY via official Vercel CLI: https://weatherwise-5k5megs80-shivang-madhwals-projects.vercel.app. Feature source commit: `6029bf9`. Existing production alias remains on the previous deployment. This preview uses Vercel authentication protection.
