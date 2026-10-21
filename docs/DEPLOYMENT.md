@@ -57,3 +57,7 @@ Supersedes the preview-only status above. On explicit user request, source commi
 ## Compact layout and named locations release (2026-10-21)
 
 Production alias https://weatherwise-omega.vercel.app now points to READY deployment `dpl_Egre5Wm8okUKrkULmtXzjt9ftgXf`, source `68d92df`. Focused commits: `0d32d68` higher-contrast actions; `22b9dff` user-approved browser reverse geocoding; `68d92df` compact layout. Nine tests/build passed; desktop/mobile layout reviewed and location success/failure tested with mocked browser/provider data. No live GPS coordinates were sent to the reverse-geocoding provider during automated QA.
+
+## Saved-place toolbar release (2026-10-21)
+
+Production READY at https://weatherwise-omega.vercel.app, deployment `dpl_Ba1CGRxjfm42xvkcXnRA8JgobhB9`, source `58b8b81`. Includes `50d4bfe` five-place limit and `58b8b81` top toolbar with separate selected/remove icon cells. Ten tests/build/CI passed; browser hover geometry verified at 1135px and 390px without overlap or overflow. Bottom slogan removed.

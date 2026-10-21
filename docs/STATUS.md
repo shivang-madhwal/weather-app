@@ -138,7 +138,7 @@ Compact dashboard, high-contrast buttons and approved current-location city name
 
 - [x] Cap saved places at five, prevent duplicate coordinates, disable Save at capacity; existing stored lists load at most five places.
 - [x] Ten tests and production build passed. Browser verified sixth save blocked, removal frees a slot, and saving returns count to five.
-- [ ] Production deployment with top navigation improvements.
+- [x] Production READY with top navigation improvements (58b8b81).
 
 ## Top places toolbar and icon separation (2026-10-21)
 
@@ -146,4 +146,5 @@ Compact dashboard, high-contrast buttons and approved current-location city name
 - [x] Separate label, selected indicator and remove button grid cells. High-contrast remove action always visible; aria-pressed for selection.
 - [x] Browser geometry checks at 1135px and 390px: no hover overlap, no page overflow, top toolbar at page top. Screenshots reviewed.
 - [x] Production build and ten tests passed.
-- [ ] Production deployment and GitHub CI verification.
+- [x] Production READY: https://weatherwise-omega.vercel.app (dpl_Ba1CGRxjfm42xvkcXnRA8JgobhB9).
+- [x] CI passed: https://github.com/shivang-madhwal/weather-app/actions/runs/39595873163. Ten tests pass.
