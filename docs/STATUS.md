@@ -167,4 +167,4 @@ Compact dashboard, high-contrast buttons and approved current-location city name
 ## Remove redundant Find a place action (2026-10-21)
 
 - [x] Remove top-toolbar Find a place button; city search remains available below. Adjust toolbar grid to remove unused action column.
-- [ ] Production deployment.
+- [x] Production READY at https://weatherwise-omega.vercel.app (04699f7; dpl_44HWF3qMqQqHbPfCzfcY2S8SxavM).
