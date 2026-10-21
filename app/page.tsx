@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Sun,
   Moon,
@@ -68,6 +68,7 @@ function WeatherIcon({
 export default function Home() {
   const root = useRef<HTMLElement>(null);
   const locationRequest = useRef<AbortController | null>(null);
+  const automaticLocationAttempted = useRef(false);
   useEffect(() => () => locationRequest.current?.abort(), []);
   const [sky, setSky] = useState<ReturnType<typeof atmosphere>>({
     phase: "day",
@@ -205,55 +206,71 @@ export default function Home() {
       c.abort();
     };
   }, [query]);
-  const select = (c: City) => {
+  const select = useCallback((c: City) => {
     locationRequest.current?.abort();
     setLocating(false);
     setCity(c);
     setQuery("");
     setResults([]);
-  };
-  const locate = () => {
-    if (!navigator.geolocation) {
-      setError(
-        "Location is unavailable in this browser. Search for a city instead.",
-      );
-      return;
-    }
-    locationRequest.current?.abort();
-    const controller = new AbortController();
-    locationRequest.current = controller;
-    setLocating(true);
-    setError("");
-    navigator.geolocation.getCurrentPosition(
-      async (position) => {
-        if (controller.signal.aborted) return;
-        const { latitude, longitude } = position.coords;
-        let place: City;
-        try {
-          place = await resolveLocation(latitude, longitude, controller.signal);
-        } catch {
-          if (controller.signal.aborted) return;
-          place = coordinateFallback(latitude, longitude);
-        }
-        if (!controller.signal.aborted) {
-          select(place);
-          setSaved((previous) =>
-            previous.map((c) =>
-              c.latitude === latitude && c.longitude === longitude ? place : c,
-            ),
+  }, []);
+  const locate = useCallback(
+    (automatic = false) => {
+      if (!navigator.geolocation) {
+        if (!automatic)
+          setError(
+            "Location is unavailable in this browser. Search for a city instead.",
           );
-        }
-      },
-      () => {
-        if (controller.signal.aborted) return;
-        setError(
-          "Location access was unavailable. You can search for any city instead.",
-        );
-        setLocating(false);
-      },
-      { timeout: 10000, maximumAge: 300000 },
-    );
-  };
+        return;
+      }
+      locationRequest.current?.abort();
+      const controller = new AbortController();
+      locationRequest.current = controller;
+      setLocating(true);
+      setError("");
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          if (controller.signal.aborted) return;
+          const { latitude, longitude } = position.coords;
+          let place: City;
+          try {
+            place = await resolveLocation(
+              latitude,
+              longitude,
+              controller.signal,
+            );
+          } catch {
+            if (controller.signal.aborted) return;
+            place = coordinateFallback(latitude, longitude);
+          }
+          if (!controller.signal.aborted) {
+            select(place);
+            setSaved((previous) =>
+              previous.map((c) =>
+                c.latitude === latitude && c.longitude === longitude
+                  ? place
+                  : c,
+              ),
+            );
+          }
+        },
+        () => {
+          if (controller.signal.aborted) return;
+          if (!automatic)
+            setError(
+              "Location access was unavailable. You can search for any city instead.",
+            );
+          setLocating(false);
+        },
+        { timeout: 10000, maximumAge: 300000 },
+      );
+    },
+    [select],
+  );
+  useEffect(() => {
+    if (!ready || automaticLocationAttempted.current) return;
+    automaticLocationAttempted.current = true;
+    locate(true);
+  }, [ready, locate]);
   const w = weather,
     zone = w?.timezone || "Asia/Kolkata",
     activeTheme =
@@ -399,7 +416,7 @@ export default function Home() {
               aria-label={
                 locating ? "Finding your location" : "Use my location"
               }
-              onClick={locate}
+              onClick={() => locate()}
               disabled={locating}
             >
               <LocateFixed size={17} />

@@ -24,7 +24,7 @@ export function coordinateFallback(latitude: number, longitude: number): City {
     longitude,
   };
 }
-/** User-approved, browser-only lookup after an explicit GPS button click. */
+/** User-approved, browser-only lookup after browser geolocation succeeds. */
 export async function resolveLocation(
   latitude: number,
   longitude: number,

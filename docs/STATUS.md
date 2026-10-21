@@ -155,3 +155,11 @@ Compact dashboard, high-contrast buttons and approved current-location city name
 - [x] Remove cross background/border; reveal icon on tile hover or keyboard focus. Keep visible on touch devices.
 - [x] Production build passed; browser checks verified no active dot, remove hidden at rest and visible on hover/keyboard focus with transparent background and zero border.
 - [x] Production READY: https://weatherwise-omega.vercel.app, source 62dd79a, deployment dpl_BSKfweTgXpM6wGZ7smBNJdhpQj9C.
+
+## Automatic current location (2026-10-21)
+
+- [x] User explicitly approved automatic GPS coordinate sharing with BigDataCloud on startup, subject to browser permission.
+- [x] One guarded startup attempt after preference hydration; city-name resolution after GPS success; manual retry retained.
+- [x] Denial/unavailability quietly preserves saved/default city; selecting another city cancels pending detection.
+- [x] Ten tests and production build passed. Mocked browser tests verified one startup lookup, silent denied-permission fallback and user selection canceling pending startup detection.
+- [ ] Production deployment of automatic location.
