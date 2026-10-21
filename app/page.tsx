@@ -103,11 +103,13 @@ export default function Home() {
           )
         )
           setSaved(
-            s.saved.slice(0, MAX_SAVED_PLACES).map((c: City) =>
-              c.name === "Current location"
-                ? coordinateFallback(c.latitude, c.longitude)
-                : c,
-            ),
+            s.saved
+              .slice(0, MAX_SAVED_PLACES)
+              .map((c: City) =>
+                c.name === "Current location"
+                  ? coordinateFallback(c.latitude, c.longitude)
+                  : c,
+              ),
           );
         if (
           s.city &&
@@ -297,7 +299,7 @@ export default function Home() {
       data-weather={sky.weather}
     >
       <Atmosphere phase={sky.phase} weather={sky.weather} />
-      <aside className="sidebar">
+      <aside className="sidebar" aria-label="Places toolbar">
         <a className="brand" href="/" aria-label="Weatherwise home">
           <span className="brand-mark">
             <Sun size={25} />
@@ -305,7 +307,10 @@ export default function Home() {
           weatherwise<span className="brand-dot">.</span>
         </a>
         <div className="sidebar-label">
-          YOUR PLACES <span>{saved.length.toString().padStart(2, "0")}</span>
+          SAVED PLACES{" "}
+          <span>
+            {saved.length}/{MAX_SAVED_PLACES}
+          </span>
         </div>
         <nav aria-label="Saved locations">
           {saved.map((c) => (
@@ -313,7 +318,12 @@ export default function Home() {
               className={`place ${c.latitude === city.latitude && c.longitude === city.longitude ? "active" : ""}`}
               key={`${c.latitude},${c.longitude}`}
             >
-              <button onClick={() => select(c)}>
+              <button
+                onClick={() => select(c)}
+                aria-pressed={
+                  c.latitude === city.latitude && c.longitude === city.longitude
+                }
+              >
                 <MapPin size={17} />
                 <span>
                   <strong>{c.name}</strong>
@@ -321,7 +331,11 @@ export default function Home() {
                 </span>
                 {c.latitude === city.latitude &&
                   c.longitude === city.longitude && (
-                    <span className="live-dot" />
+                    <span
+                      className="live-dot"
+                      aria-label="Selected location"
+                      role="img"
+                    />
                   )}
               </button>
               <button
@@ -338,20 +352,8 @@ export default function Home() {
           className="add-place"
           onClick={() => document.getElementById("city-search")?.focus()}
         >
-          <Plus size={17} /> Add a new place
+          <Plus size={17} /> Find a place
         </button>
-        <div className="sidebar-bottom">
-          <div className="tiny-sky">
-            <Sun size={30} />
-            <Cloud size={40} />
-          </div>
-          <p>
-            A little closer
-            <br />
-            to the sky.
-          </p>
-          <small>Wherever the day takes you.</small>
-        </div>
       </aside>
       <div className="workspace">
         <header>
@@ -505,6 +507,11 @@ export default function Home() {
                     {temp(w.daily.temperature_2m_min[0])}°
                   </p>
                   <div className="hero-footer">
+                    {!isSaved && saved.length >= MAX_SAVED_PLACES && (
+                      <p className="save-limit" role="status">
+                        Remove a saved place to add another.
+                      </p>
+                    )}
                     <span>
                       {activeTheme === "night"
                         ? "A quieter sky. A moment to unwind."
@@ -519,7 +526,11 @@ export default function Home() {
                       disabled={isSaved || saved.length >= MAX_SAVED_PLACES}
                     >
                       {isSaved ? <Check size={16} /> : <Plus size={16} />}{" "}
-                      {isSaved ? "Saved place" : saved.length >= MAX_SAVED_PLACES ? "5-place limit reached" : "Save place"}
+                      {isSaved
+                        ? "Saved place"
+                        : saved.length >= MAX_SAVED_PLACES
+                          ? "5-place limit reached"
+                          : "Save place"}
                     </button>
                   </div>
                 </div>

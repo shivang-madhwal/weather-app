@@ -137,4 +137,13 @@ Compact dashboard, high-contrast buttons and approved current-location city name
 ## Five saved places (2026-10-21)
 
 - [x] Cap saved places at five, prevent duplicate coordinates, disable Save at capacity; existing stored lists load at most five places.
-- [ ] Build, browser checks and deployment with top navigation improvements.
+- [x] Ten tests and production build passed. Browser verified sixth save blocked, removal frees a slot, and saving returns count to five.
+- [ ] Production deployment with top navigation improvements.
+
+## Top places toolbar and icon separation (2026-10-21)
+
+- [x] Move saved places to full-width top toolbar; remove bottom slogan and sidebar.
+- [x] Separate label, selected indicator and remove button grid cells. High-contrast remove action always visible; aria-pressed for selection.
+- [x] Browser geometry checks at 1135px and 390px: no hover overlap, no page overflow, top toolbar at page top. Screenshots reviewed.
+- [x] Production build and ten tests passed.
+- [ ] Production deployment and GitHub CI verification.

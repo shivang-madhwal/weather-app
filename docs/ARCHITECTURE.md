@@ -8,6 +8,8 @@ Next.js App Router 16, React 19, TypeScript; exact installed versions are captur
 
 - `app/page.tsx`: client dashboard, fetch lifecycle, debounced search, saved cities, preferences, local clock and geolocation.
 - `app/globals.css`: baseline responsive dashboard layouts.
+- `app/places-toolbar.css`: full-width top places toolbar; name/active indicator/remove action occupy separate grid cells. Responsive horizontal scrolling stays inside the toolbar.
+- `lib/saved-places.ts`: five-place cap and coordinate duplicate prevention. Stored lists hydrate to at most five places.
 - `app/compact.css`: final compact spacing and responsive two-column current-weather summary.
 - `app/atmosphere.css`: complete page palettes, glass surfaces, weather effects and reduced-motion rules.
 - `app/hooks/use-weather-transition.ts`: cancellable Web Animations sky roll and staggered forecast entrances; skips and cancels animations for reduced motion.
@@ -40,3 +42,7 @@ Local storage key `weatherwise` stores city, saved list and unit. Reads/writes t
 ## Weather transitions
 
 The previous sky palette remains visible while the next forecast loads. Successful location/weather/solar-phase changes roll the scene into place over 2600ms with a gradual ease-in/out; forecast sections enter over 1400ms with an initial 200ms delay and 160ms stagger. Motion distance and rotation are deliberately restrained. Unchanged clock ticks do not restart transitions. Interrupted animations are canceled on cleanup, and changes to the reduced-motion media preference cancel active animations immediately. Location identity is associated with the loaded response to avoid animating old weather as the new city.
+
+## Saved-place navigation
+
+The former sidebar is a top toolbar. The bottom slogan is removed. Each place uses distinct grid cells for label, selected indicator and always-visible remove control, avoiding hover overlap. Active state also uses aria-pressed and a border/accent. A five-place limit is enforced in state updates and during hydration. At capacity, unsaved locations show a disabled save button with a message to remove a place; search still works.

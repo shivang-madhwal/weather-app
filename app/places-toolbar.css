@@ -1,0 +1,230 @@
+/* Top toolbar replaces the sidebar; indicators and actions own separate cells. */
+main {
+  display: flex;
+  flex-direction: column;
+}
+.sidebar {
+  position: relative;
+  top: auto;
+  width: 100%;
+  height: auto;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  gap: 22px;
+  align-items: center;
+  padding: 18px 30px;
+  border-right: 0;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-size: 21px;
+  white-space: nowrap;
+}
+.sidebar-label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  font-size: 8px;
+  letter-spacing: 1.4px;
+}
+.sidebar-label span {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.sidebar nav {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 2px 1px 5px;
+  scrollbar-width: thin;
+  scrollbar-color: #a7bddb55 transparent;
+}
+.place {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26px;
+  align-items: center;
+  flex: 1 0 145px;
+  max-width: 205px;
+  padding: 0 6px 0 0;
+  margin: 0;
+  border-radius: 10px;
+}
+.place > button:first-child {
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr) 6px;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 7px 10px 10px;
+  border-radius: 8px;
+}
+.place > button:first-child > span:not(.live-dot) {
+  min-width: 0;
+}
+.place strong {
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.place small {
+  display: block;
+  font-size: 9px;
+  margin-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.place .live-dot {
+  display: block;
+  margin: 0;
+  width: 6px;
+  height: 6px;
+}
+.place .remove {
+  position: static;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 1;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  margin: 0;
+  align-self: start;
+  margin-top: 6px;
+  color: #f1f6ff;
+  background: #182c47;
+  border: 1px solid #9cb9dc;
+  border-radius: 6px;
+}
+.place .remove:hover {
+  background: #693943;
+  border-color: #f0bdc4;
+  color: white;
+}
+.place.active {
+  border-color: #bfd3ef80;
+  background: #ffffff17;
+}
+.place.active > button:first-child {
+  color: #ffffff;
+}
+.place svg {
+  width: auto;
+}
+.add-place {
+  display: flex;
+  margin: 0;
+  padding: 11px 13px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.sidebar-bottom {
+  display: none;
+}
+.workspace {
+  width: 100%;
+}
+.workspace > header {
+  height: 66px;
+  padding-left: 36px;
+  padding-right: 36px;
+}
+.dashboard {
+  max-width: 1300px;
+  padding-left: 36px;
+  padding-right: 36px;
+}
+.hero-footer .save-limit {
+  margin: 0 auto 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+@media (max-width: 1200px) {
+  .sidebar {
+    grid-template-columns: auto 1fr auto;
+    gap: 15px;
+    padding: 16px 24px;
+  }
+  .sidebar-label {
+    grid-column: 1;
+    grid-row: 2;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+  .sidebar nav {
+    grid-column: 2 / -1;
+    grid-row: 2;
+  }
+  .brand {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+  .add-place {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .place {
+    flex-basis: 155px;
+  }
+}
+@media (max-width: 700px) {
+  .sidebar {
+    padding: 16px 17px 10px;
+    gap: 12px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .sidebar-label {
+    font-size: 7px;
+    letter-spacing: 1px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+  .sidebar-label span {
+    font-size: 10px;
+  }
+  .sidebar nav {
+    gap: 7px;
+  }
+  .place {
+    flex: 0 0 155px;
+    padding-right: 6px;
+  }
+  .place > button:first-child {
+    padding: 10px 7px 10px 10px;
+  }
+  .place .remove {
+    opacity: 1;
+    padding: 0;
+  }
+  .add-place {
+    padding: 9px 11px;
+    font-size: 10px;
+  }
+  .workspace > header {
+    height: 65px;
+    padding: 0 17px;
+  }
+  .dashboard {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+  .hero-footer {
+    gap: 10px;
+  }
+  .hero-footer .save-limit {
+    font-size: 10px;
+  }
+}
