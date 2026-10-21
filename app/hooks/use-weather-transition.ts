@@ -31,15 +31,15 @@ export function useWeatherTransition(
           sky.animate(
             [
               {
-                opacity: 0.3,
-                transform: "translate3d(0, 9vh, 0) rotate(-5deg) scale(1.16)",
+                opacity: 0.5,
+                transform: "translate3d(0, 7vh, 0) rotate(-4deg) scale(1.12)",
               },
               {
                 opacity: 1,
                 transform: "translate3d(0, 0, 0) rotate(0deg) scale(1)",
               },
             ],
-            { duration: 1050, easing: "cubic-bezier(.16,1,.3,1)" },
+            { duration: 2600, easing: "cubic-bezier(.37,0,.18,1)" },
           ),
         );
     }
@@ -52,9 +52,9 @@ export function useWeatherTransition(
           section.animate(
             [
               {
-                opacity: 0.15,
+                opacity: 0.35,
                 transform:
-                  "perspective(1100px) translateY(26px) rotateX(-7deg)",
+                  "perspective(1100px) translateY(20px) rotateX(-5deg)",
                 transformOrigin: "50% 100%",
               },
               {
@@ -64,9 +64,9 @@ export function useWeatherTransition(
               },
             ],
             {
-              duration: 650,
-              delay: i * 65,
-              easing: "cubic-bezier(.16,1,.3,1)",
+              duration: 1400,
+              delay: 200 + i * 160,
+              easing: "cubic-bezier(.37,0,.18,1)",
               fill: "backwards",
             },
           ),

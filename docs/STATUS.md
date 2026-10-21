@@ -94,3 +94,9 @@ Full-page atmosphere redesign complete, browser-verified and preview deployed. G
 - [x] Rapid mobile city switching settled on the final city; no browser errors.
 - [x] Updated Vercel preview READY: https://weatherwise-ch698wx6s-shivang-madhwals-projects.vercel.app (feature b2b29a3).
 - [x] Animation GitHub CI passed: https://github.com/shivang-madhwal/weather-app/actions/runs/39592142494
+
+## Slower cinematic transitions (2026-10-21)
+
+- [x] Sky roll slowed from 1.05s to 2.6s with a gradual ease-in/out and gentler movement.
+- [x] Forecast entrances slowed from 650ms to 1.4s with 160ms stagger and 200ms initial delay. Reduced-motion and interruption behavior retained.
+- [ ] Build verification and updated preview deployment.
