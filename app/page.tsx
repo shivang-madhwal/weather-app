@@ -357,12 +357,6 @@ export default function Home() {
             </div>
           ))}
         </nav>
-        <button
-          className="add-place"
-          onClick={() => document.getElementById("city-search")?.focus()}
-        >
-          <Plus size={17} /> Find a place
-        </button>
       </aside>
       <div className="workspace">
         <header>

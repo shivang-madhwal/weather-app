@@ -163,3 +163,8 @@ Compact dashboard, high-contrast buttons and approved current-location city name
 - [x] Denial/unavailability quietly preserves saved/default city; selecting another city cancels pending detection.
 - [x] Ten tests and production build passed. Mocked browser tests verified one startup lookup, silent denied-permission fallback and user selection canceling pending startup detection.
 - [x] Production READY at https://weatherwise-omega.vercel.app, source da66b94, deployment dpl_Ejvokf8HfdY8EiidejTZgdUkNrQ4.
+
+## Remove redundant Find a place action (2026-10-21)
+
+- [x] Remove top-toolbar Find a place button; city search remains available below. Adjust toolbar grid to remove unused action column.
+- [ ] Production deployment.
