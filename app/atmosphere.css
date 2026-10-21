@@ -812,6 +812,41 @@ input:focus-visible {
 }
 /* Storms stay darker without flashing, including for photosensitive visitors. */
 [data-weather="storm"] .sky-wash {
-  background: linear-gradient(180deg, #080e2d55, transparent 75%), linear-gradient(90deg, #08182d55, transparent 75%);
+  background:
+    linear-gradient(180deg, #080e2d55, transparent 75%),
+    linear-gradient(90deg, #08182d55, transparent 75%);
 }
-[data-weather="storm"] .sky-cloud { opacity: .85; }
+[data-weather="storm"] .sky-cloud {
+  opacity: 0.85;
+}
+
+/* Layer transforms keep the rolling entrance composited and off the layout path. */
+.atmosphere {
+  transform-origin: 75% 90%;
+}
+.place,
+.add-place,
+.hero-footer button,
+.unit-switch button,
+.search-results button {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+.place.active {
+  box-shadow: inset 2px 0 var(--accent);
+}
+.hero-footer button:not(:disabled):hover,
+.add-place:hover {
+  box-shadow: 0 4px 18px #08122225;
+}
+@media (prefers-reduced-motion: reduce) {
+  .place,
+  .add-place,
+  .hero-footer button,
+  .unit-switch button,
+  .search-results button {
+    transition: none;
+  }
+}

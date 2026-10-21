@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Sun,
   Moon,
@@ -32,6 +32,7 @@ import {
   localTime,
 } from "@/lib/weather";
 import { Atmosphere } from "./components/atmosphere";
+import { useWeatherTransition } from "./hooks/use-weather-transition";
 
 function WeatherIcon({
   code,
@@ -63,6 +64,13 @@ function WeatherIcon({
   return <Icon size={size} strokeWidth={1.5} aria-hidden="true" />;
 }
 export default function Home() {
+  const root = useRef<HTMLElement>(null);
+  const [sky, setSky] = useState<ReturnType<typeof atmosphere>>({
+    phase: "day",
+    weather: "clear",
+    label: "Your sky, in real time",
+  });
+  const [loadedCoordinates, setLoadedCoordinates] = useState("");
   const [city, setCity] = useState<City>(presets[0]),
     [weather, setWeather] = useState<Weather | null>(null),
     [unit, setUnit] = useState("C"),
@@ -128,7 +136,10 @@ export default function Home() {
         if (!r.ok) throw Error(d.error);
         return d;
       })
-      .then(setWeather)
+      .then((data: Weather) => {
+        setWeather(data);
+        setLoadedCoordinates(`${city.latitude}:${city.longitude}`);
+      })
       .catch((e) => {
         if (e.name !== "AbortError")
           setError(e.message || "Could not load the weather.");
@@ -212,13 +223,6 @@ export default function Home() {
   };
   const w = weather,
     zone = w?.timezone || "Asia/Kolkata",
-    sky = w
-      ? atmosphere(w, now)
-      : {
-          phase: "day" as const,
-          weather: "clear" as const,
-          label: "Your sky, in real time",
-        },
     activeTheme =
       sky.phase === "night"
         ? "night"
@@ -237,8 +241,26 @@ export default function Home() {
           .filter(({ t }) => t >= now / 1000 - 1800)
           .slice(0, 12)
       : [];
+  useEffect(() => {
+    if (weather) {
+      const next = atmosphere(weather, now);
+      setSky((previous) =>
+        previous.phase === next.phase && previous.weather === next.weather
+          ? previous
+          : next,
+      );
+    }
+  }, [weather, now]);
+  useWeatherTransition(
+    root,
+    `${sky.phase}:${sky.weather}`,
+    weather
+      ? `${loadedCoordinates}:${weather.current.weather_code}:${sky.phase}`
+      : "",
+  );
   return (
     <main
+      ref={root}
       data-theme={activeTheme}
       data-phase={sky.phase}
       data-weather={sky.weather}

@@ -9,6 +9,7 @@ Next.js App Router 16, React 19, TypeScript; exact installed versions are captur
 - `app/page.tsx`: client dashboard, fetch lifecycle, debounced search, saved cities, preferences, local clock and geolocation.
 - `app/globals.css`: baseline responsive dashboard layouts.
 - `app/atmosphere.css`: complete page palettes, glass surfaces, weather effects and reduced-motion rules.
+- `app/hooks/use-weather-transition.ts`: cancellable Web Animations sky roll and staggered forecast entrances; skips and cancels animations for reduced motion.
 - `app/components/atmosphere.tsx`: decorative full-viewport CSS/SVG scene, deterministic stars, clouds, hills, rain and snow.
 - `app/api/weather/route.ts`: validates coordinates, rounds to two decimals for cache reuse, requests current/hourly/daily data with 12-second timeout; upstream caching 600 seconds.
 - `app/api/search/route.ts`: validates query length, searches up to six cities; one-day upstream cache and ten-second timeout.
@@ -34,3 +35,7 @@ Local storage key `weatherwise` stores city, saved list and unit. Reads/writes t
 - Full-page atmosphere independently combines solar phase (dawn/day/dusk/night) and weather (clear/cloudy/fog/rain/snow/storm). All surfaces inherit the selected palette. No remote background assets or random render-time values are used. Decorative effects ignore pointer input and assistive technologies. Reduced motion disables all atmospheric animation.
 - Saved places show names only; multi-city weather snapshots are a future enhancement.
 - No offline PWA, push alerts or accounts in this release.
+
+## Weather transitions
+
+The previous sky palette remains visible while the next forecast loads. Successful location/weather/solar-phase changes roll the scene into place over 1050ms; forecast sections enter over 650ms with 65ms stagger. Unchanged clock ticks do not restart transitions. Interrupted animations are canceled on cleanup, and changes to the reduced-motion media preference cancel active animations immediately. Location identity is associated with the loaded response to avoid animating old weather as the new city.

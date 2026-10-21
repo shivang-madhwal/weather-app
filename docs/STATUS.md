@@ -82,3 +82,13 @@ Full-page atmosphere redesign complete, browser-verified and preview deployed. G
 - [x] Focused feature commit pushed: 6029bf9.
 - [ ] Production promotion: current production URL retains the earlier design; new design is a preview.
 - [x] GitHub CI passed: https://github.com/shivang-madhwal/weather-app/actions/runs/39590572927
+
+## Rolling weather transitions (2026-10-21)
+
+- [x] Rolling full-scene entrance on weather, solar phase and location changes.
+- [x] Staggered forecast entrances and subtle control hover transitions.
+- [x] Keep previous atmospheric palette during forecast loading to avoid a daylight flash.
+- [x] Animation cleanup on interruption; skip/cancel effects for reduced motion.
+- [x] Six domain tests and production build passed. Live browser city-switch test detected the rolling sky animation.
+- [x] Mobile reduced-motion city switch: zero active animations and zero horizontal overflow at 390px.
+- [ ] Updated animation preview deployment in progress.
