@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./atmosphere.css";
+import "./compact.css";
 export const metadata: Metadata = {
   title: "Weatherwise — A little closer to the sky",
   description:

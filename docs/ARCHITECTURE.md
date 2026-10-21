@@ -8,6 +8,7 @@ Next.js App Router 16, React 19, TypeScript; exact installed versions are captur
 
 - `app/page.tsx`: client dashboard, fetch lifecycle, debounced search, saved cities, preferences, local clock and geolocation.
 - `app/globals.css`: baseline responsive dashboard layouts.
+- `app/compact.css`: final compact spacing and responsive two-column current-weather summary.
 - `app/atmosphere.css`: complete page palettes, glass surfaces, weather effects and reduced-motion rules.
 - `app/hooks/use-weather-transition.ts`: cancellable Web Animations sky roll and staggered forecast entrances; skips and cancels animations for reduced motion.
 - `app/components/atmosphere.tsx`: decorative full-viewport CSS/SVG scene, deterministic stars, clouds, hills, rain and snow.

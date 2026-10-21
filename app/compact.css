@@ -1,0 +1,250 @@
+/* Compact presentation keeps controls usable while reducing vertical travel. */
+header {
+  height: 76px;
+}
+.sidebar {
+  width: 220px;
+  padding-top: 28px;
+}
+.sidebar-label {
+  margin-top: 43px;
+  margin-bottom: 16px;
+}
+.place > button:first-child {
+  padding: 13px 12px;
+}
+.sidebar-bottom p {
+  font-size: 20px;
+  margin: 13px 0 8px;
+}
+.dashboard {
+  padding-top: 27px;
+}
+.heading {
+  margin-bottom: 19px;
+}
+h1 {
+  font-size: clamp(25px, 2.3vw, 31px);
+  margin: 8px 0 6px;
+}
+.eyebrow {
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+.heading p {
+  font-size: 11px;
+}
+.hero,
+[data-theme] .hero {
+  min-height: 0;
+}
+.hero-content {
+  padding: 21px 26px 17px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 24px;
+  align-items: center;
+}
+.sky-moment {
+  grid-column: 1 / -1;
+  font-size: 8px;
+  margin-bottom: 8px;
+}
+.hero-top {
+  grid-column: 1;
+  margin-top: 3px;
+  gap: 10px;
+}
+.hero h2 {
+  grid-column: 1;
+  grid-row: 3;
+  font-size: 27px;
+  margin: 8px 0;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.hero-temp {
+  grid-column: 2;
+  grid-row: 2 / 5;
+  font-size: 88px;
+  margin: 0;
+  line-height: 1;
+}
+.hero-temp > span {
+  font-size: 29px;
+  line-height: 1.7;
+}
+.condition {
+  grid-column: 1;
+  grid-row: 4;
+  font-size: 14px;
+}
+.condition svg {
+  width: 20px;
+  height: 20px;
+}
+.feels {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  margin: 12px 0 0;
+}
+.hero-footer {
+  grid-column: 1 / -1;
+  padding-top: 12px;
+  margin-top: 13px;
+}
+.hero-footer > span {
+  display: none;
+}
+.hero-footer {
+  justify-content: flex-end;
+}
+.scene-caption {
+  display: none;
+}
+.hourly {
+  margin-top: 16px;
+  padding: 18px 21px 12px;
+}
+.section-title {
+  margin-bottom: 13px;
+}
+.hour {
+  gap: 11px;
+  padding: 10px 5px;
+}
+.lower-grid {
+  margin-top: 18px;
+  gap: 18px;
+}
+.forecast {
+  padding: 18px 21px;
+}
+.forecast-row {
+  height: 40px;
+}
+.details > .section-title {
+  margin-bottom: 13px;
+}
+.detail-grid {
+  gap: 10px;
+}
+.metric {
+  padding: 15px 17px 12px;
+}
+.metric strong {
+  font-size: 27px;
+  margin-top: 8px;
+}
+.metric p {
+  margin-top: 7px;
+  font-size: 9px;
+}
+.sun-card {
+  padding: 14px 17px;
+  margin-top: 10px;
+}
+footer {
+  margin-top: 20px;
+  padding-top: 12px;
+}
+@media (min-width: 1500px) {
+  .dashboard {
+    padding-top: 30px;
+  }
+  .hero,
+  [data-theme] .hero {
+    min-height: 0;
+  }
+  .hero-temp {
+    font-size: 92px;
+  }
+}
+@media (max-width: 960px) {
+  .sidebar {
+    width: 180px;
+  }
+  .hero-content {
+    padding: 20px 23px 16px;
+  }
+  .lower-grid {
+    gap: 20px;
+  }
+}
+@media (max-width: 700px) {
+  .sidebar {
+    width: 100%;
+    padding-top: 18px;
+    padding-bottom: 11px;
+  }
+  .sidebar nav {
+    margin-top: 12px;
+  }
+  .place > button:first-child {
+    padding: 10px;
+  }
+  header {
+    height: 67px;
+  }
+  .dashboard {
+    padding: 21px 17px 17px;
+  }
+  .heading {
+    margin-bottom: 17px;
+  }
+  h1 {
+    font-size: 27px;
+  }
+  .today {
+    margin-top: 12px;
+  }
+  .hero-content {
+    padding: 18px;
+    column-gap: 12px;
+  }
+  .hero h2 {
+    font-size: 23px;
+  }
+  .hero-temp {
+    font-size: 67px;
+    letter-spacing: -4px;
+  }
+  .hero-temp > span {
+    font-size: 23px;
+    letter-spacing: -1px;
+  }
+  .hero-top {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .live-badge {
+    font-size: 7px;
+    padding: 4px 6px;
+  }
+  .location-tag {
+    font-size: 10px;
+  }
+  .feels {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+  .hero-footer {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+  .hourly {
+    padding: 17px 13px 11px;
+  }
+  .forecast {
+    padding: 18px 15px;
+  }
+  .metric {
+    padding: 16px;
+  }
+  .sun-card {
+    padding: 14px;
+  }
+}
+@media (max-width: 700px) {
+  .place { padding-right: 24px; }
+}

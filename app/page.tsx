@@ -429,9 +429,9 @@ export default function Home() {
             <div>
               <div className="eyebrow">YOUR WORLD. YOUR WEATHER.</div>
               <h1>
-                A little closer to the sky<span>.</span>
+                Your local forecast<span>.</span>
               </h1>
-              <p>Live in the moment. We’ll keep an eye on the sky.</p>
+              <p>Weather, in your local time.</p>
             </div>
             <div className="today">
               {now

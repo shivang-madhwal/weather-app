@@ -126,3 +126,9 @@ Full-page atmosphere redesign complete, browser-verified and preview deployed. G
 - [x] Cancellable lookup, eight-second timeout, honest coordinate fallback and local migration of generic stored labels.
 - [x] Nine tests and production build passed. Mocked browser GPS/provider checks verified Bengaluru naming, retained precise coordinates, explicit-button-only lookup and offline coordinate fallback.
 - [ ] Production deployment with named locations pending compact layout change.
+
+## Compact dashboard (2026-10-21)
+
+- [x] Shorter title/copy, side-by-side location/temperature summary, tighter navigation and forecast cards.
+- [x] Desktop (1440px) and mobile (390px) screenshots reviewed; no horizontal overflow. Production build passed.
+- [ ] Production deployment of compact layout and location names in progress.
