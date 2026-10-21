@@ -61,3 +61,10 @@ No active implementation task. Deployment automation configuration requires acco
 - Official Vercel CLI authenticated via device login and deployed successfully. The skill fallback upload service was rejected by automatic approval review; direct official Vercel deployment resolved the blocker without using that intermediary.
 - Vercel GitHub connection could not access this private repository. Grant repository access to the Vercel GitHub integration if desired. The GitHub Actions deployment path can use project/token secrets independently.
 - GitHub Actions deployment secrets not configured; automatic deployments remain disabled intentionally.
+
+## Vercel agent onboarding (2026-10-21)
+
+- [x] Followed Vercel get-started.md: global CLI installed and authenticated, official plugin installed for Codex user scope, shared MCP added and OAuth completed.
+- [x] Verified existing project configuration: Next.js, Node 24.x, root directory.
+- [ ] Restart Codex to expose newly installed tools; verify search_vercel_documentation and authenticated list_teams. See VERCEL_SETUP.md.
+- [ ] Commit-history organization: awaiting user's choice on backing up and rewriting existing aggregate feature commit versus preserving published history.
