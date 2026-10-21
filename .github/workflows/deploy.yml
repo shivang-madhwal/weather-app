@@ -1,0 +1,53 @@
+name: Deploy to Vercel
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      production:
+        description: Deploy main to production
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: vercel-${{ github.event.workflow_run.head_branch || github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (vars.VERCEL_DEPLOY_ENABLED == 'true' && github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    environment: ${{ (github.event_name == 'workflow_run' || inputs.production == true) && 'production' || 'preview' }}
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Verify deployment configuration
+        run: |
+          test -n "$VERCEL_TOKEN" || { echo 'Add VERCEL_TOKEN to repository secrets'; exit 1; }
+          test -n "$VERCEL_ORG_ID" || { echo 'Add VERCEL_ORG_ID to repository secrets'; exit 1; }
+          test -n "$VERCEL_PROJECT_ID" || { echo 'Add VERCEL_PROJECT_ID to repository secrets'; exit 1; }
+      - run: npm ci
+      - name: Deploy
+        env:
+          PRODUCTION: ${{ github.event_name == 'workflow_run' || inputs.production }}
+        run: |
+          if [ "$PRODUCTION" = "true" ]; then
+            npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"
+          else
+            npx vercel deploy --yes --token "$VERCEL_TOKEN"
+          fi

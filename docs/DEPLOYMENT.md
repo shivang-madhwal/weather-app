@@ -1,0 +1,30 @@
+# Deployment and GitHub Actions
+
+## CI
+
+`ci.yml` runs on main pushes and pull requests: `npm ci`, TypeScript, domain tests, production build. Node 24, dependency lockfile, read-only repository permission, superseded CI cancellation.
+
+## Vercel setup
+
+1. Import `shivang-madhwal/weather-app` into your Vercel account. Select Next.js, repository root, Node 24. No app environment variables are needed.
+2. If using GitHub Actions for deployment, turn off automatic Vercel Git deployments to avoid duplicates.
+3. In GitHub repository Actions secrets, add `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`. Obtain project/org IDs from the linked project's Vercel settings or `.vercel/project.json` locally. Never commit tokens or `.vercel`.
+4. Create GitHub environments `production` and `preview` if you want environment policies.
+5. Add repository Actions variable `VERCEL_DEPLOY_ENABLED=true` to enable production deploys after successful main push CI. Until enabled, automatic deploy jobs skip.
+6. Use the manual Deploy to Vercel workflow on main for a preview; select production only when ready. Manual runs deploy without first running CI, so use a verified commit.
+
+The deployment workflow only consumes successful main push CI from this repository. It never executes untrusted fork PR code with deployment secrets. Pull requests currently get CI only; automated PR previews remain a follow-up.
+
+## Local deployment
+
+```sh
+npx vercel deploy
+# Production when intentionally requested:
+npx vercel deploy --prod
+```
+
+No credentials are stored in source. A claimable preview created by the Codex Vercel skill is separate from your own ongoing GitHub/Vercel project configuration. Claim it in your browser if used.
+
+## Rollback
+
+Use Vercel's deployment history to promote a previous known-good deployment. Revert faulty source in GitHub so the next merge does not reintroduce it. Add a custom domain through Vercel after the production project is connected.
