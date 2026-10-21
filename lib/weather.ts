@@ -103,3 +103,62 @@ export function localTime(
     ...options,
   }).format(epoch * 1000);
 }
+
+export type SkyPhase = "dawn" | "day" | "dusk" | "night";
+export type SkyWeather = "clear" | "cloudy" | "fog" | "rain" | "snow" | "storm";
+/** Keep precipitation independent from solar phase: rainy nights must still rain. */
+export function atmosphere(
+  w: Weather,
+  now: number,
+): { phase: SkyPhase; weather: SkyWeather; label: string } {
+  const index = Math.max(
+    0,
+    w.daily.time?.findIndex(
+      (t) =>
+        localTime(t, w.timezone, {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+        }) ===
+        localTime(now / 1000, w.timezone, {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+        }),
+    ) ?? 0,
+  );
+  const sunrise = w.daily.sunrise[index],
+    sunset = w.daily.sunset[index];
+  const validSun =
+    Number.isFinite(sunrise) &&
+    Number.isFinite(sunset) &&
+    sunrise > 0 &&
+    sunset > sunrise;
+  let phase: SkyPhase;
+  if (validSun && Math.abs(now - sunrise * 1000) < 45 * 60000) phase = "dawn";
+  else if (validSun && Math.abs(now - sunset * 1000) < 45 * 60000)
+    phase = "dusk";
+  else if (validSun)
+    phase = now < sunrise * 1000 || now > sunset * 1000 ? "night" : "day";
+  else phase = w.current.is_day ? "day" : "night";
+  const c = w.current.weather_code;
+  const weather: SkyWeather =
+    c >= 95
+      ? "storm"
+      : (c >= 71 && c <= 77) || c === 85 || c === 86
+        ? "snow"
+        : c >= 51
+          ? "rain"
+          : c === 45 || c === 48
+            ? "fog"
+            : c > 0
+              ? "cloudy"
+              : "clear";
+  const phaseLabel = {
+    dawn: "First light",
+    day: "Under an open sky",
+    dusk: "The golden hour",
+    night: "After the world slows down",
+  }[phase];
+  return { phase, weather, label: phaseLabel };
+}

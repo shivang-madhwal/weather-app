@@ -28,9 +28,11 @@ import {
   presets,
   condition,
   temperature,
-  theme,
+  atmosphere,
   localTime,
 } from "@/lib/weather";
+import { Atmosphere } from "./components/atmosphere";
+
 function WeatherIcon({
   code,
   night = false,
@@ -210,7 +212,21 @@ export default function Home() {
   };
   const w = weather,
     zone = w?.timezone || "Asia/Kolkata",
-    activeTheme = w ? theme(w, now) : "day",
+    sky = w
+      ? atmosphere(w, now)
+      : {
+          phase: "day" as const,
+          weather: "clear" as const,
+          label: "Your sky, in real time",
+        },
+    activeTheme =
+      sky.phase === "night"
+        ? "night"
+        : sky.phase === "dawn" || sky.phase === "dusk"
+          ? "twilight"
+          : sky.weather === "rain" || sky.weather === "storm"
+            ? "rain"
+            : "day",
     temp = (n: number) => temperature(n, unit),
     isSaved = saved.some(
       (c) => c.latitude === city.latitude && c.longitude === city.longitude,
@@ -222,7 +238,12 @@ export default function Home() {
           .slice(0, 12)
       : [];
   return (
-    <main data-theme={activeTheme}>
+    <main
+      data-theme={activeTheme}
+      data-phase={sky.phase}
+      data-weather={sky.weather}
+    >
+      <Atmosphere phase={sky.phase} weather={sky.weather} />
       <aside className="sidebar">
         <a className="brand" href="/" aria-label="Weatherwise home">
           <span className="brand-mark">
@@ -351,11 +372,11 @@ export default function Home() {
         <section className="dashboard">
           <div className="heading">
             <div>
-              <div className="eyebrow">A WINDOW TO YOUR WORLD</div>
+              <div className="eyebrow">YOUR WORLD. YOUR WEATHER.</div>
               <h1>
-                Your day, at a glance<span>.</span>
+                A little closer to the sky<span>.</span>
               </h1>
-              <p>A little perspective for whatever’s ahead.</p>
+              <p>Live in the moment. We’ll keep an eye on the sky.</p>
             </div>
             <div className="today">
               {now
@@ -396,6 +417,10 @@ export default function Home() {
                   <div className="hill hill-front" />
                 </div>
                 <div className="hero-content">
+                  <div className="sky-moment">
+                    {sky.label}
+                    <span>LOCAL ATMOSPHERE</span>
+                  </div>
                   <div className="hero-top">
                     <span className="location-tag">
                       <MapPin size={15} />

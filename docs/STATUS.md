@@ -19,7 +19,7 @@ Updated: 2026-10-21 (Asia/Kolkata). Owner repository: https://github.com/shivang
 
 ## In progress
 
-No active implementation task. Deployment automation configuration requires account setup below.
+Full-page atmosphere redesign: implementation and browser QA complete; focused commit and preview deployment in progress.
 
 ## Completed delivery
 
@@ -68,3 +68,14 @@ No active implementation task. Deployment automation configuration requires acco
 - [x] Verified existing project configuration: Next.js, Node 24.x, root directory.
 - [ ] Restart Codex to expose newly installed tools; verify search_vercel_documentation and authenticated list_teams. See VERCEL_SETUP.md.
 - [x] Commit-history decision: preserve all published history. Use focused feature/fix/docs commits from now on; do not rewrite existing commits.
+
+## Full-page atmosphere redesign (2026-10-21)
+
+- [x] Entire dashboard, sidebar, header, search results and cards inherit the weather/time palette.
+- [x] Separate dawn, day, dusk and night phases derived from selected-location sunrise/sunset; provider polar fallback.
+- [x] Independent clear, cloud, rain, snow, fog and storm scenes; precipitation remains visible at night.
+- [x] Full-viewport sun/moon, stars, clouds, layered hills and subtle grain with no downloaded scene images.
+- [x] Reduced-motion support; decorative scene hidden from assistive technology, does not intercept input.
+- [x] Six tests and production build passed; desktop 1440px and mobile 390px live weather QA, zero mobile overflow, no browser errors.
+- [x] Mocked-weather browser checks: rain/night, snow/day, fog/dawn, storm/dusk, each with no overflow at 390px. Reduced motion: zero active atmospheric animations.
+- [ ] Vercel preview publishing in progress.
