@@ -154,4 +154,4 @@ Compact dashboard, high-contrast buttons and approved current-location city name
 - [x] Remove active dot; selected tile remains identifiable by border/highlight and aria-pressed.
 - [x] Remove cross background/border; reveal icon on tile hover or keyboard focus. Keep visible on touch devices.
 - [x] Production build passed; browser checks verified no active dot, remove hidden at rest and visible on hover/keyboard focus with transparent background and zero border.
-- [ ] Production deployment of subtle remove control.
+- [x] Production READY: https://weatherwise-omega.vercel.app, source 62dd79a, deployment dpl_BSKfweTgXpM6wGZ7smBNJdhpQj9C.
