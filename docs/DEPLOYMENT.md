@@ -49,3 +49,7 @@ Latest preview: https://weatherwise-ch698wx6s-shivang-madhwals-projects.vercel.a
 ## Slower animation preview (2026-10-21)
 
 Latest preview: https://weatherwise-hj4b6k4be-shivang-madhwals-projects.vercel.app (READY, feature adjustment `a45a0cb`). Sky roll 2.6 seconds; forecast entrances 1.4 seconds with 160ms stagger. Production unchanged.
+
+## Latest production release (2026-10-21)
+
+Supersedes the preview-only status above. On explicit user request, source commit `5cb0a3d` was deployed with `vercel deploy --prod --yes`. Official CLI returned READY and assigned https://weatherwise-omega.vercel.app to deployment `dpl_6beLqxvVbjeFPdr3VMuqFMk9kroD`. Full-page weather atmosphere, slower rolling transitions and top-right saved-place remove controls are now in production.

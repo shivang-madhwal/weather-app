@@ -80,7 +80,7 @@ Full-page atmosphere redesign complete, browser-verified and preview deployed. G
 - [x] Mocked-weather browser checks: rain/night, snow/day, fog/dawn, storm/dusk, each with no overflow at 390px. Reduced motion: zero active atmospheric animations.
 - [x] Vercel preview READY: https://weatherwise-5k5megs80-shivang-madhwals-projects.vercel.app (deployment dpl_5rrB7HYtDNr8rVXB9QxVvf8wwpB6).
 - [x] Focused feature commit pushed: 6029bf9.
-- [ ] Production promotion: current production URL retains the earlier design; new design is a preview.
+- [x] Production updated on 2026-10-21 with full-page atmosphere, slower rolling animations and top-right saved-place remove controls.
 - [x] GitHub CI passed: https://github.com/shivang-madhwal/weather-app/actions/runs/39590572927
 
 ## Rolling weather transitions (2026-10-21)
@@ -106,3 +106,9 @@ Full-page atmosphere redesign complete, browser-verified and preview deployed. G
 
 - [x] Corrected remove icon positioning from bottom-right to top-right on desktop; aligned mobile override to top-right as well.
 - [x] Vercel preview READY: https://weatherwise-mkkg9v5ss-shivang-madhwals-projects.vercel.app (fix c580372).
+
+## Latest production release (2026-10-21)
+
+- [x] User requested production update. Deployed clean source commit 5cb0a3d with official Vercel CLI --prod.
+- [x] Vercel READY and production alias updated: https://weatherwise-omega.vercel.app.
+- [x] Deployment: dpl_6beLqxvVbjeFPdr3VMuqFMk9kroD. Includes all prior preview UI changes.
