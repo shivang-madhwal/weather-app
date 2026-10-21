@@ -99,4 +99,5 @@ Full-page atmosphere redesign complete, browser-verified and preview deployed. G
 
 - [x] Sky roll slowed from 1.05s to 2.6s with a gradual ease-in/out and gentler movement.
 - [x] Forecast entrances slowed from 650ms to 1.4s with 160ms stagger and 200ms initial delay. Reduced-motion and interruption behavior retained.
-- [ ] Build verification and updated preview deployment.
+- [x] Production build passed. Preview READY: https://weatherwise-hj4b6k4be-shivang-madhwals-projects.vercel.app. Timing change pushed in a45a0cb.
+- [x] Timing adjustment CI passed: https://github.com/shivang-madhwal/weather-app/actions/runs/39592419317

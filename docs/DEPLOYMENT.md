@@ -45,3 +45,7 @@ Verified READY via official Vercel CLI: https://weatherwise-5k5megs80-shivang-ma
 ## Animated weather transitions preview (2026-10-21)
 
 Latest preview: https://weatherwise-ch698wx6s-shivang-madhwals-projects.vercel.app. Official CLI returned READY for deployment `dpl_6pLoPaNFhebvgLHchCpgcWHSSpk7`. Feature commit `b2b29a3` adds sky rolls and staggered forecast entrances. Production remains unchanged.
+
+## Slower animation preview (2026-10-21)
+
+Latest preview: https://weatherwise-hj4b6k4be-shivang-madhwals-projects.vercel.app (READY, feature adjustment `a45a0cb`). Sky roll 2.6 seconds; forecast entrances 1.4 seconds with 160ms stagger. Production unchanged.
