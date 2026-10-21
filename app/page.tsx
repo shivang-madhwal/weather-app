@@ -371,6 +371,7 @@ export default function Home() {
           <div className="header-actions">
             <button
               className="location-button"
+              aria-label={locating ? "Finding your location" : "Use my location"}
               onClick={locate}
               disabled={locating}
             >

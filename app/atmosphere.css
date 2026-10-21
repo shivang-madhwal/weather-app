@@ -850,3 +850,49 @@ input:focus-visible {
     transition: none;
   }
 }
+
+/* Opaque action surfaces stay legible against every moving sky palette. */
+main {
+  --action-bg: #e4efff;
+  --action-ink: #14243e;
+  --action-secondary: #1c304e;
+  --action-border: #9cb9dc;
+}
+.location-button,
+.hero-footer button:not(:disabled),
+[data-theme="night"] .hero-footer button:not(:disabled) {
+  background: var(--action-bg);
+  color: var(--action-ink);
+  border: 1px solid var(--action-bg);
+  font-weight: 650;
+  box-shadow: 0 3px 12px #07122124;
+}
+.location-button { padding: 10px 13px; border-radius: 8px; min-height: 36px; }
+.add-place, footer button {
+  color: #f0f6ff;
+  background: var(--action-secondary);
+  border: 1px solid var(--action-border);
+  font-weight: 550;
+}
+.add-place { border-style: solid; }
+footer button { border-radius: 7px; padding: 8px 11px; }
+.location-button:not(:disabled):hover,
+.hero-footer button:not(:disabled):hover { background: #ffffff; color: var(--action-ink); border-color: #ffffff; }
+.add-place:hover, footer button:hover { background: #2b4568; color: #ffffff; border-color: #dceaff; }
+.unit-switch { background: #14243e; border-color: var(--action-border); }
+.unit-switch button { color: #edf4ff; }
+.unit-switch .selected { background: var(--action-bg); color: var(--action-ink); font-weight: 700; }
+.hero-footer button:disabled,
+[data-theme="night"] .hero-footer button:disabled {
+  opacity: 1;
+  background: #152b46;
+  color: #c7d8ee;
+  border-color: #7a96ba;
+}
+.location-button:disabled { opacity: 1; background: #b7c9df; color: #24364f; }
+.place .remove { color: #eef5ff; background: #182c47; border: 1px solid #8da9ce; border-radius: 5px; padding: 3px; }
+.place .remove:hover { background: #693943; border-color: #f0bdc4; color: #ffffff; }
+@media (max-width: 700px) {
+  .location-button { padding: 8px; }
+  .place .remove { opacity: 1; }
+}

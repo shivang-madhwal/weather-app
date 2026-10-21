@@ -112,3 +112,10 @@ Full-page atmosphere redesign complete, browser-verified and preview deployed. G
 - [x] User requested production update. Deployed clean source commit 5cb0a3d with official Vercel CLI --prod.
 - [x] Vercel READY and production alias updated: https://weatherwise-omega.vercel.app.
 - [x] Deployment: dpl_6beLqxvVbjeFPdr3VMuqFMk9kroD. Includes all prior preview UI changes.
+
+## Higher-contrast action buttons (2026-10-21)
+
+- [x] Opaque high-contrast primary/secondary buttons, clear active unit state, visible remove controls, readable disabled saved state.
+- [x] Build passed; browser mobile layout check passed. Primary text contrast 13.38:1, secondary 12.22:1; opaque surfaces independent of sky theme.
+- [ ] Contrast production deployment in progress.
+- [ ] Current-location place names: awaiting user approval for sending coordinates to reverse-geocoding provider (automatic approval review requirement).
