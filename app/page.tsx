@@ -31,6 +31,7 @@ import {
   atmosphere,
   localTime,
 } from "@/lib/weather";
+import { MAX_SAVED_PLACES, addSavedPlace } from "@/lib/saved-places";
 import { resolveLocation, coordinateFallback } from "@/lib/location";
 import { Atmosphere } from "./components/atmosphere";
 import { useWeatherTransition } from "./hooks/use-weather-transition";
@@ -102,7 +103,7 @@ export default function Home() {
           )
         )
           setSaved(
-            s.saved.map((c: City) =>
+            s.saved.slice(0, MAX_SAVED_PLACES).map((c: City) =>
               c.name === "Current location"
                 ? coordinateFallback(c.latitude, c.longitude)
                 : c,
@@ -513,12 +514,12 @@ export default function Home() {
                     </span>
                     <button
                       onClick={() => {
-                        if (!isSaved) setSaved((s) => [...s, city]);
+                        if (!isSaved) setSaved((s) => addSavedPlace(s, city));
                       }}
-                      disabled={isSaved}
+                      disabled={isSaved || saved.length >= MAX_SAVED_PLACES}
                     >
                       {isSaved ? <Check size={16} /> : <Plus size={16} />}{" "}
-                      {isSaved ? "Saved place" : "Save place"}
+                      {isSaved ? "Saved place" : saved.length >= MAX_SAVED_PLACES ? "5-place limit reached" : "Save place"}
                     </button>
                   </div>
                 </div>

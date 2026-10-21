@@ -133,3 +133,8 @@ Compact dashboard, high-contrast buttons and approved current-location city name
 - [x] Desktop (1440px) and mobile (390px) screenshots reviewed; no horizontal overflow. Production build passed.
 - [x] Production READY: https://weatherwise-omega.vercel.app, deployment dpl_Egre5Wm8okUKrkULmtXzjt9ftgXf.
 - [x] Final GitHub CI passed: https://github.com/shivang-madhwal/weather-app/actions/runs/39594796021
+
+## Five saved places (2026-10-21)
+
+- [x] Cap saved places at five, prevent duplicate coordinates, disable Save at capacity; existing stored lists load at most five places.
+- [ ] Build, browser checks and deployment with top navigation improvements.
