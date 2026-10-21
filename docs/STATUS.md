@@ -162,4 +162,4 @@ Compact dashboard, high-contrast buttons and approved current-location city name
 - [x] One guarded startup attempt after preference hydration; city-name resolution after GPS success; manual retry retained.
 - [x] Denial/unavailability quietly preserves saved/default city; selecting another city cancels pending detection.
 - [x] Ten tests and production build passed. Mocked browser tests verified one startup lookup, silent denied-permission fallback and user selection canceling pending startup detection.
-- [ ] Production deployment of automatic location.
+- [x] Production READY at https://weatherwise-omega.vercel.app, source da66b94, deployment dpl_Ejvokf8HfdY8EiidejTZgdUkNrQ4.

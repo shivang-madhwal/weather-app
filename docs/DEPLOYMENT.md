@@ -65,3 +65,7 @@ Production READY at https://weatherwise-omega.vercel.app, deployment `dpl_Ba1CGR
 ## Subtle saved-place controls (2026-10-21)
 
 Production READY from source `62dd79a`: https://weatherwise-omega.vercel.app, deployment `dpl_BSKfweTgXpM6wGZ7smBNJdhpQj9C`. Active dot removed. Background-free cross appears on tile hover/keyboard focus and stays available on touch. Build and browser computed-style checks passed.
+
+## Automatic location on startup (2026-10-21)
+
+Production READY: https://weatherwise-omega.vercel.app, source `da66b94`, deployment `dpl_Ejvokf8HfdY8EiidejTZgdUkNrQ4`. User explicitly approved automatic GPS sharing with BigDataCloud after browser permission. Ten local tests/build passed; mocked browser tests verified one startup city lookup, denied-permission fallback and cancellation on manual city selection. No fixture coordinates reached BigDataCloud.
