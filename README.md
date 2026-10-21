@@ -27,7 +27,7 @@ npm run build
 - Responsive layouts, keyboard focus styles, reduced-motion support, loading and retry states.
 - Validated API routes with upstream timeouts and caching; ten-minute browser refresh.
 
-Preferences and coordinates remain in this browser's local storage. Coordinates are sent to the app server and Open-Meteo to request weather. Geolocation runs only when requested. There is no account or database.
+Preferences and coordinates remain in this browser's local storage. Coordinates are sent to the app server and Open-Meteo to request weather. Geolocation runs only when requested. Clicking “Use my location” also sends browser coordinates directly to BigDataCloud to resolve a city/locality name. There is no account or database.
 
 ## Documentation
 
@@ -35,4 +35,4 @@ Start with [project status](docs/STATUS.md), then [architecture](docs/ARCHITECTU
 
 ## Services
 
-Weather and city search: [Open-Meteo](https://open-meteo.com/). Fonts: Google Fonts with local system fallbacks. Hosting target: Vercel. Source: https://github.com/shivang-madhwal/weather-app.
+Weather and city search: [Open-Meteo](https://open-meteo.com/). Location names: [BigDataCloud](https://www.bigdatacloud.com/). Fonts: Google Fonts with local system fallbacks. Hosting target: Vercel. Source: https://github.com/shivang-madhwal/weather-app.

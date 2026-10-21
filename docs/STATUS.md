@@ -37,7 +37,7 @@ Full-page atmosphere redesign complete, browser-verified and preview deployed. G
 - [ ] Automated PR preview deployments.
 - [ ] Distributed API rate limiting for larger-scale launch.
 - [ ] Refresh without replacing existing data with loading state.
-- [ ] Reverse geocoding for current location.
+- [x] Reverse geocoding for current location.
 - [ ] Automated browser regression tests and broader accessibility audit.
 
 ## Next-agent entry point
@@ -117,5 +117,12 @@ Full-page atmosphere redesign complete, browser-verified and preview deployed. G
 
 - [x] Opaque high-contrast primary/secondary buttons, clear active unit state, visible remove controls, readable disabled saved state.
 - [x] Build passed; browser mobile layout check passed. Primary text contrast 13.38:1, secondary 12.22:1; opaque surfaces independent of sky theme.
-- [ ] Contrast production deployment in progress.
-- [ ] Current-location place names: awaiting user approval for sending coordinates to reverse-geocoding provider (automatic approval review requirement).
+- [x] Contrast fix deployed to production (0d32d68); verified READY.
+- [x] User explicitly approved BigDataCloud coordinate sharing for city-name lookup after location-button clicks.
+
+## Current-location place names (2026-10-21)
+
+- [x] Browser GPS → city/locality/country via user-approved BigDataCloud lookup. Forecast retains actual coordinates.
+- [x] Cancellable lookup, eight-second timeout, honest coordinate fallback and local migration of generic stored labels.
+- [x] Nine tests and production build passed. Mocked browser GPS/provider checks verified Bengaluru naming, retained precise coordinates, explicit-button-only lookup and offline coordinate fallback.
+- [ ] Production deployment with named locations pending compact layout change.

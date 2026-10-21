@@ -23,14 +23,14 @@ Request Unix timestamps and `timezone=auto` from Open-Meteo. Format each timesta
 
 ## State and errors
 
-Local storage key `weatherwise` stores city, saved list and unit. Reads/writes tolerate unavailable storage. Search and weather requests cancel on changed input/city to avoid stale responses. Fetch errors render retry/search messages; initial forecast has a loading state. Geolocation errors offer city search. Current location is labeled generically because reverse geocoding is not included.
+Local storage key `weatherwise` stores city, saved list and unit. Reads/writes tolerate unavailable storage. Search and weather requests cancel on changed input/city to avoid stale responses. Fetch errors render retry/search messages; initial forecast has a loading state. Geolocation errors offer city search. After an explicit location-button click, browser geolocation resolves a city/locality via BigDataCloud’s browser-only endpoint (eight-second timeout). Original GPS coordinates remain the weather coordinates. Failed lookups show coordinate text. Selecting another city cancels pending lookups. Stored generic labels migrate locally to coordinate text without calling the provider.
 
 ## Deliberate limitations / follow-ups
 
 - No shared distributed request limiter yet. Add provider quota protection before significant public traffic.
 - The dashboard clears the previous forecast on refresh instead of preserving stale data; improve refresh UX later.
 - Some API response fields are trusted after a successful upstream response; add runtime schema validation if providers change.
-- Current-location city naming needs reverse geocoding.
+- `lib/location.ts` maps city/locality/region fallbacks and preserves original coordinates. BigDataCloud receives coordinates only after explicit location-button use; provider calls never originate server-side.
 - WMO icons for future hours approximate night using 06:00–18:00 local time; main landscape uses actual sunrise/sunset.
 - Full-page atmosphere independently combines solar phase (dawn/day/dusk/night) and weather (clear/cloudy/fog/rain/snow/storm). All surfaces inherit the selected palette. No remote background assets or random render-time values are used. Decorative effects ignore pointer input and assistive technologies. Reduced motion disables all atmospheric animation.
 - Saved places show names only; multi-city weather snapshots are a future enhancement.

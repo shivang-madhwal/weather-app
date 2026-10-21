@@ -31,6 +31,7 @@ import {
   atmosphere,
   localTime,
 } from "@/lib/weather";
+import { resolveLocation, coordinateFallback } from "@/lib/location";
 import { Atmosphere } from "./components/atmosphere";
 import { useWeatherTransition } from "./hooks/use-weather-transition";
 
@@ -65,6 +66,8 @@ function WeatherIcon({
 }
 export default function Home() {
   const root = useRef<HTMLElement>(null);
+  const locationRequest = useRef<AbortController | null>(null);
+  useEffect(() => () => locationRequest.current?.abort(), []);
   const [sky, setSky] = useState<ReturnType<typeof atmosphere>>({
     phase: "day",
     weather: "clear",
@@ -98,13 +101,23 @@ export default function Home() {
               Number.isFinite(c.longitude),
           )
         )
-          setSaved(s.saved);
+          setSaved(
+            s.saved.map((c: City) =>
+              c.name === "Current location"
+                ? coordinateFallback(c.latitude, c.longitude)
+                : c,
+            ),
+          );
         if (
           s.city &&
           Number.isFinite(s.city.latitude) &&
           Number.isFinite(s.city.longitude)
         )
-          setCity(s.city);
+          setCity(
+            s.city.name === "Current location"
+              ? coordinateFallback(s.city.latitude, s.city.longitude)
+              : s.city,
+          );
         if (s.unit === "F") setUnit("F");
       }
     } catch {}
@@ -190,6 +203,8 @@ export default function Home() {
     };
   }, [query]);
   const select = (c: City) => {
+    locationRequest.current?.abort();
+    setLocating(false);
     setCity(c);
     setQuery("");
     setResults([]);
@@ -201,18 +216,33 @@ export default function Home() {
       );
       return;
     }
+    locationRequest.current?.abort();
+    const controller = new AbortController();
+    locationRequest.current = controller;
     setLocating(true);
+    setError("");
     navigator.geolocation.getCurrentPosition(
-      (p) => {
-        select({
-          name: "Current location",
-          country: "Your local forecast",
-          latitude: p.coords.latitude,
-          longitude: p.coords.longitude,
-        });
-        setLocating(false);
+      async (position) => {
+        if (controller.signal.aborted) return;
+        const { latitude, longitude } = position.coords;
+        let place: City;
+        try {
+          place = await resolveLocation(latitude, longitude, controller.signal);
+        } catch {
+          if (controller.signal.aborted) return;
+          place = coordinateFallback(latitude, longitude);
+        }
+        if (!controller.signal.aborted) {
+          select(place);
+          setSaved((previous) =>
+            previous.map((c) =>
+              c.latitude === latitude && c.longitude === longitude ? place : c,
+            ),
+          );
+        }
       },
       () => {
+        if (controller.signal.aborted) return;
         setError(
           "Location access was unavailable. You can search for any city instead.",
         );
@@ -371,7 +401,9 @@ export default function Home() {
           <div className="header-actions">
             <button
               className="location-button"
-              aria-label={locating ? "Finding your location" : "Use my location"}
+              aria-label={
+                locating ? "Finding your location" : "Use my location"
+              }
               onClick={locate}
               disabled={locating}
             >
