@@ -91,4 +91,6 @@ Full-page atmosphere redesign complete, browser-verified and preview deployed. G
 - [x] Animation cleanup on interruption; skip/cancel effects for reduced motion.
 - [x] Six domain tests and production build passed. Live browser city-switch test detected the rolling sky animation.
 - [x] Mobile reduced-motion city switch: zero active animations and zero horizontal overflow at 390px.
-- [ ] Updated animation preview deployment in progress.
+- [x] Rapid mobile city switching settled on the final city; no browser errors.
+- [x] Updated Vercel preview READY: https://weatherwise-ch698wx6s-shivang-madhwals-projects.vercel.app (feature b2b29a3).
+- [x] Animation GitHub CI passed: https://github.com/shivang-madhwal/weather-app/actions/runs/39592142494

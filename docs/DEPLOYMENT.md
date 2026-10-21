@@ -41,3 +41,7 @@ Use Vercel's deployment history to promote a previous known-good deployment. Rev
 ## Full-page atmosphere preview (2026-10-21)
 
 Verified READY via official Vercel CLI: https://weatherwise-5k5megs80-shivang-madhwals-projects.vercel.app. Feature source commit: `6029bf9`. Existing production alias remains on the previous deployment. This preview uses Vercel authentication protection.
+
+## Animated weather transitions preview (2026-10-21)
+
+Latest preview: https://weatherwise-ch698wx6s-shivang-madhwals-projects.vercel.app. Official CLI returned READY for deployment `dpl_6pLoPaNFhebvgLHchCpgcWHSSpk7`. Feature commit `b2b29a3` adds sky rolls and staggered forecast entrances. Production remains unchanged.
