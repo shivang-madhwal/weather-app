@@ -105,4 +105,4 @@ Full-page atmosphere redesign complete, browser-verified and preview deployed. G
 ## Saved-place remove control (2026-10-21)
 
 - [x] Corrected remove icon positioning from bottom-right to top-right on desktop; aligned mobile override to top-right as well.
-- [ ] Updated preview deployment.
+- [x] Vercel preview READY: https://weatherwise-mkkg9v5ss-shivang-madhwals-projects.vercel.app (fix c580372).
