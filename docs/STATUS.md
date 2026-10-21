@@ -19,14 +19,21 @@ Updated: 2026-10-21 (Asia/Kolkata). Owner repository: https://github.com/shivang
 
 ## In progress
 
-- [x] Desktop (1440px) and mobile (390px) browser QA: search, select Tokyo, Fahrenheit conversion, timezone/night theme, persistence after reload, zero page overflow.
-- [ ] Vercel deployment blocked pending direct account authentication. Fallback private-source upload rejected by automatic approval review; do not retry without user approval.
-- [ ] Commit and push implementation; confirm GitHub CI result.
+No active implementation task. Deployment automation configuration requires account setup below.
+
+## Completed delivery
+
+- [x] Desktop (1440px) and mobile (390px) browser QA: search, Tokyo selection, Fahrenheit conversion, local timezone/night theme, persistence after reload, zero page overflow.
+- [x] Commit and push implementation to private GitHub repository. Implementation commit: `285501c`.
+- [x] GitHub CI passed: https://github.com/shivang-madhwal/weather-app/actions/runs/39587631373 (TypeScript, four tests, production build).
+- [x] Official Vercel CLI deployment READY: https://weatherwise-omega.vercel.app.
+- [x] Vercel project: `shivang-madhwals-projects/weatherwise`. First deployment was automatically assigned production by Vercel. Deployment protection is enabled; visitors may need Vercel authentication depending on project settings. App itself has no login.
 
 ## Needs setup / not started
 
 - [ ] Connect Vercel account project to GitHub; configure deployment secrets and enable variable (see DEPLOYMENT.md).
-- [ ] Production deployment and optional custom domain.
+- [x] Initial production deployment.
+- [ ] Optional custom domain and review Vercel visitor access settings.
 - [ ] Automated PR preview deployments.
 - [ ] Distributed API rate limiting for larger-scale launch.
 - [ ] Refresh without replacing existing data with loading state.
@@ -51,4 +58,6 @@ Updated: 2026-10-21 (Asia/Kolkata). Owner repository: https://github.com/shivang
 - Initial missing favicon was corrected with app/icon.svg.
 
 - Final verification: build and all four tests passed after source updates; git diff --check clean.
-- Official Vercel CLI is installed through npx; temporary deploy unavailable, device authentication requested from user.
+- Official Vercel CLI authenticated via device login and deployed successfully. The skill fallback upload service was rejected by automatic approval review; direct official Vercel deployment resolved the blocker without using that intermediary.
+- Vercel GitHub connection could not access this private repository. Grant repository access to the Vercel GitHub integration if desired. The GitHub Actions deployment path can use project/token secrets independently.
+- GitHub Actions deployment secrets not configured; automatic deployments remain disabled intentionally.

@@ -28,3 +28,12 @@ No credentials are stored in source. A claimable preview created by the Codex Ve
 ## Rollback
 
 Use Vercel's deployment history to promote a previous known-good deployment. Revert faulty source in GitHub so the next merge does not reintroduce it. Add a custom domain through Vercel after the production project is connected.
+
+## Current deployment (2026-10-21)
+
+- Live URL: https://weatherwise-omega.vercel.app
+- Project dashboard: https://vercel.com/shivang-madhwals-projects/weatherwise
+- Deployment: `dpl_EXykFtbBHQYjcg84zYaTTBszn6mu`, verified READY through official Vercel inspect.
+- Project's first deployment automatically went to production. Deployment protection is enabled; review project access settings if anonymous public access is required.
+- The CLI's automatic GitHub integration connection failed for the private repo. In Vercel's Git settings, grant the Vercel GitHub application access to `weather-app` if using native Git integration.
+- For the provided GHA deployment workflow, add all three secrets and enable the repository variable. CLI authentication on a developer's machine does not authenticate GitHub runners.
