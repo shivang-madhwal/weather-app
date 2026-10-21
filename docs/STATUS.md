@@ -101,3 +101,8 @@ Full-page atmosphere redesign complete, browser-verified and preview deployed. G
 - [x] Forecast entrances slowed from 650ms to 1.4s with 160ms stagger and 200ms initial delay. Reduced-motion and interruption behavior retained.
 - [x] Production build passed. Preview READY: https://weatherwise-hj4b6k4be-shivang-madhwals-projects.vercel.app. Timing change pushed in a45a0cb.
 - [x] Timing adjustment CI passed: https://github.com/shivang-madhwal/weather-app/actions/runs/39592419317
+
+## Saved-place remove control (2026-10-21)
+
+- [x] Corrected remove icon positioning from bottom-right to top-right on desktop; aligned mobile override to top-right as well.
+- [ ] Updated preview deployment.

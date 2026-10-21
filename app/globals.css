@@ -128,8 +128,9 @@ main {
 }
 .remove {
   position: absolute;
-  right: 4px;
-  bottom: 4px;
+  right: 6px;
+  top: 6px;
+  bottom: auto;
   border: 0;
   background: none;
   opacity: 0;
@@ -1153,5 +1154,5 @@ footer button {
 @media (hover: none) and (min-width: 701px) { .remove { opacity: 1; } }
 @media (max-width: 700px) {
   .place { padding-right: 17px; }
-  .place .remove { display: flex; opacity: .6; right: 3px; top: 9px; bottom: auto; padding: 3px; }
+  .place .remove { display: flex; opacity: .6; right: 4px; top: 4px; bottom: auto; padding: 3px; }
 }
