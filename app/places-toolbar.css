@@ -56,7 +56,7 @@ main {
 }
 .place > button:first-child {
   display: grid;
-  grid-template-columns: 15px minmax(0, 1fr) 6px;
+  grid-template-columns: 15px minmax(0, 1fr);
   align-items: center;
   gap: 7px;
   width: 100%;
@@ -64,7 +64,7 @@ main {
   padding: 10px 7px 10px 10px;
   border-radius: 8px;
 }
-.place > button:first-child > span:not(.live-dot) {
+.place > button:first-child > span {
   min-width: 0;
 }
 .place strong {
@@ -81,33 +81,34 @@ main {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.place .live-dot {
-  display: block;
-  margin: 0;
-  width: 6px;
-  height: 6px;
-}
 .place .remove {
   position: static;
   display: flex;
   justify-content: center;
   align-items: center;
-  opacity: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, color 160ms ease;
   width: 26px;
   height: 26px;
   padding: 0;
   margin: 0;
   align-self: start;
   margin-top: 6px;
-  color: #f1f6ff;
-  background: #182c47;
-  border: 1px solid #9cb9dc;
-  border-radius: 6px;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
 }
-.place .remove:hover {
-  background: #693943;
-  border-color: #f0bdc4;
-  color: white;
+.place:hover .remove,
+.place:focus-within .remove {
+  opacity: 1;
+  pointer-events: auto;
+}
+.place .remove:hover,
+.place .remove:focus-visible {
+  background: transparent;
+  color: var(--ink);
 }
 .place.active {
   border-color: #bfd3ef80;
@@ -206,7 +207,6 @@ main {
     padding: 10px 7px 10px 10px;
   }
   .place .remove {
-    opacity: 1;
     padding: 0;
   }
   .add-place {
@@ -227,4 +227,11 @@ main {
   .hero-footer .save-limit {
     font-size: 10px;
   }
+}
+
+@media (hover: none) {
+  .place .remove { opacity: 1; pointer-events: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .place .remove { transition: none; }
 }

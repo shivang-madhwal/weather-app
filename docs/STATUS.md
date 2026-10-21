@@ -148,3 +148,10 @@ Compact dashboard, high-contrast buttons and approved current-location city name
 - [x] Production build and ten tests passed.
 - [x] Production READY: https://weatherwise-omega.vercel.app (dpl_Ba1CGRxjfm42xvkcXnRA8JgobhB9).
 - [x] CI passed: https://github.com/shivang-madhwal/weather-app/actions/runs/39595873163. Ten tests pass.
+
+## Subtle saved-place controls (2026-10-21)
+
+- [x] Remove active dot; selected tile remains identifiable by border/highlight and aria-pressed.
+- [x] Remove cross background/border; reveal icon on tile hover or keyboard focus. Keep visible on touch devices.
+- [x] Production build passed; browser checks verified no active dot, remove hidden at rest and visible on hover/keyboard focus with transparent background and zero border.
+- [ ] Production deployment of subtle remove control.

@@ -8,7 +8,7 @@ Next.js App Router 16, React 19, TypeScript; exact installed versions are captur
 
 - `app/page.tsx`: client dashboard, fetch lifecycle, debounced search, saved cities, preferences, local clock and geolocation.
 - `app/globals.css`: baseline responsive dashboard layouts.
-- `app/places-toolbar.css`: full-width top places toolbar; name/active indicator/remove action occupy separate grid cells. Responsive horizontal scrolling stays inside the toolbar.
+- `app/places-toolbar.css`: full-width top places toolbar; name and remove action occupy separate grid cells. Responsive horizontal scrolling stays inside the toolbar.
 - `lib/saved-places.ts`: five-place cap and coordinate duplicate prevention. Stored lists hydrate to at most five places.
 - `app/compact.css`: final compact spacing and responsive two-column current-weather summary.
 - `app/atmosphere.css`: complete page palettes, glass surfaces, weather effects and reduced-motion rules.
@@ -45,4 +45,4 @@ The previous sky palette remains visible while the next forecast loads. Successf
 
 ## Saved-place navigation
 
-The former sidebar is a top toolbar. The bottom slogan is removed. Each place uses distinct grid cells for label, selected indicator and always-visible remove control, avoiding hover overlap. Active state also uses aria-pressed and a border/accent. A five-place limit is enforced in state updates and during hydration. At capacity, unsaved locations show a disabled save button with a message to remove a place; search still works.
+The former sidebar is a top toolbar. The bottom slogan is removed. Each place uses separate grid cells for its label and remove control, avoiding overlap. There is no active dot; selected state uses aria-pressed and the tile border/highlight. The unboxed cross appears on tile hover or keyboard focus and stays visible on touch devices. Active state also uses aria-pressed and a border/accent. A five-place limit is enforced in state updates and during hydration. At capacity, unsaved locations show a disabled save button with a message to remove a place; search still works.

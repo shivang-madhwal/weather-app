@@ -329,14 +329,6 @@ export default function Home() {
                   <strong>{c.name}</strong>
                   <small>{c.country}</small>
                 </span>
-                {c.latitude === city.latitude &&
-                  c.longitude === city.longitude && (
-                    <span
-                      className="live-dot"
-                      aria-label="Selected location"
-                      role="img"
-                    />
-                  )}
               </button>
               <button
                 className="remove"
