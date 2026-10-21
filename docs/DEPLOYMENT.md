@@ -53,3 +53,7 @@ Latest preview: https://weatherwise-hj4b6k4be-shivang-madhwals-projects.vercel.a
 ## Latest production release (2026-10-21)
 
 Supersedes the preview-only status above. On explicit user request, source commit `5cb0a3d` was deployed with `vercel deploy --prod --yes`. Official CLI returned READY and assigned https://weatherwise-omega.vercel.app to deployment `dpl_6beLqxvVbjeFPdr3VMuqFMk9kroD`. Full-page weather atmosphere, slower rolling transitions and top-right saved-place remove controls are now in production.
+
+## Compact layout and named locations release (2026-10-21)
+
+Production alias https://weatherwise-omega.vercel.app now points to READY deployment `dpl_Egre5Wm8okUKrkULmtXzjt9ftgXf`, source `68d92df`. Focused commits: `0d32d68` higher-contrast actions; `22b9dff` user-approved browser reverse geocoding; `68d92df` compact layout. Nine tests/build passed; desktop/mobile layout reviewed and location success/failure tested with mocked browser/provider data. No live GPS coordinates were sent to the reverse-geocoding provider during automated QA.

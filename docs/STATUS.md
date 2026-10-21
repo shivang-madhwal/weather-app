@@ -19,7 +19,7 @@ Updated: 2026-10-21 (Asia/Kolkata). Owner repository: https://github.com/shivang
 
 ## In progress
 
-Full-page atmosphere redesign complete, browser-verified and preview deployed. GitHub CI passed.
+Compact dashboard, high-contrast buttons and approved current-location city names are deployed to production. See latest sections below.
 
 ## Completed delivery
 
@@ -125,10 +125,11 @@ Full-page atmosphere redesign complete, browser-verified and preview deployed. G
 - [x] Browser GPS → city/locality/country via user-approved BigDataCloud lookup. Forecast retains actual coordinates.
 - [x] Cancellable lookup, eight-second timeout, honest coordinate fallback and local migration of generic stored labels.
 - [x] Nine tests and production build passed. Mocked browser GPS/provider checks verified Bengaluru naming, retained precise coordinates, explicit-button-only lookup and offline coordinate fallback.
-- [ ] Production deployment with named locations pending compact layout change.
+- [x] Location naming deployed to production together with compact layout (source 68d92df).
 
 ## Compact dashboard (2026-10-21)
 
 - [x] Shorter title/copy, side-by-side location/temperature summary, tighter navigation and forecast cards.
 - [x] Desktop (1440px) and mobile (390px) screenshots reviewed; no horizontal overflow. Production build passed.
-- [ ] Production deployment of compact layout and location names in progress.
+- [x] Production READY: https://weatherwise-omega.vercel.app, deployment dpl_Egre5Wm8okUKrkULmtXzjt9ftgXf.
+- [x] Final GitHub CI passed: https://github.com/shivang-madhwal/weather-app/actions/runs/39594796021
